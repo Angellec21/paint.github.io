@@ -1,0 +1,311 @@
+/* ===================================
+   VARIABLES CSS - TEMA OSCURO
+=================================== */
+:root {
+    --bg-dark: #00121b;
+    --bg-darker: #000a0f;
+    --card-bg: #071726;
+    --card-hover: #0a1f2e;
+    --primary: #00bcd4;
+    --accent: #46e6b8;
+    --text: #e0f7fa;
+    --text-muted: #80deea;
+    --border: rgba(0, 188, 212, 0.2);
+    --shadow: rgba(0, 0, 0, 0.5);
+    --gradient-primary: linear-gradient(135deg, #00bcd4, #0097a7);
+    --gradient-accent: linear-gradient(135deg, #46e6b8, #00bcd4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text);
+}
+
+/* ===================================
+   BARRA LATERAL DE HERRAMIENTAS
+=================================== */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, var(--card-bg) 0%, var(--bg-darker) 100%);
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 3px 0 20px var(--shadow);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    color: var(--primary);
+    text-align: center;
+    font-size: 1.3rem;
+    text-shadow: 0 2px 10px rgba(0, 188, 212, 0.3);
+    margin-bottom: 10px;
+}
+
+.section-title {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin: 15px 0 10px 0;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.control-group {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+}
+
+.control-group:last-child {
+    border-bottom: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    background: var(--gradient-primary);
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 188, 212, 0.15);
+}
+
+button:hover {
+    background: var(--gradient-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(70, 230, 184, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button.active {
+    background: var(--gradient-accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 20px rgba(70, 230, 184, 0.3);
+}
+
+.btn-primary {
+    background: var(--gradient-accent);
+}
+
+.tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.tool {
+    font-size: 1.5rem;
+    padding: 15px 10px;
+    background: var(--bg-darker);
+    border: 2px solid var(--border);
+}
+
+.tool:hover {
+    border-color: var(--primary);
+    background: var(--card-hover);
+}
+
+label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    margin-top: 10px;
+}
+
+input[type="color"] {
+    width: 100%;
+    height: 45px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 15px;
+}
+
+input[type="color"]:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.2);
+}
+
+input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 5px;
+    background: var(--bg-darker);
+    outline: none;
+    -webkit-appearance: none;
+    accent-color: var(--primary);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gradient-accent);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(70, 230, 184, 0.3);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--gradient-accent);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 10px rgba(70, 230, 184, 0.3);
+}
+
+/* ===================================
+   ÁREA DE TRABAJO
+=================================== */
+.editor-area {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+    background: var(--bg-dark);
+    padding: 20px;
+}
+
+canvas {
+    background: white;
+    box-shadow: 0 10px 40px var(--shadow);
+    cursor: crosshair;
+    border-radius: 8px;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* ===================================
+   NOTIFICACIONES TOAST
+=================================== */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+}
+
+.toast {
+    background: var(--card-bg);
+    color: var(--text);
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px var(--shadow);
+    border-left: 4px solid var(--primary);
+    animation: slideInRight 0.22s ease-out;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 300px;
+}
+
+.toast.success {
+    border-left-color: var(--accent);
+    background: linear-gradient(135deg, var(--card-bg), rgba(70, 230, 184, 0.1));
+}
+
+.toast.warning {
+    border-left-color: #ff9800;
+    background: linear-gradient(135deg, var(--card-bg), rgba(255, 152, 0, 0.1));
+}
+
+.toast.error {
+    border-left-color: #f44336;
+    background: linear-gradient(135deg, var(--card-bg), rgba(244, 67, 54, 0.1));
+}
+
+.toast.hide {
+    animation: slideOutRight 0.22s ease-out forwards;
+}
+
+.toast-message {
+    flex: 1;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+/* ===================================
+   RESPONSIVO
+=================================== */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-height: 120px;
+        overflow-x: auto;
+        flex-direction: row;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar h2 {
+        display: none;
+    }
+
+    .toast-container {
+        left: 20px;
+        right: 20px;
+        max-width: none;
+    }
+
+    .toast {
+        min-width: auto;
+    }
+}
